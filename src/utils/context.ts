@@ -11,4 +11,7 @@ export const ShmitterContext = createContext<ShmitterContextValue>({
         following: 0,
     },
     changeAvatar: (url: string | null) => console.log('Avatar changed', url),
+    changeName: (name: string | null) => console.log('Name changed', name),
+    changeFollowers: (follValue: number) => console.log('Followers changed', follValue),
+    changeFollowing: (follValue: number) => console.log('Following changed', follValue),
 });

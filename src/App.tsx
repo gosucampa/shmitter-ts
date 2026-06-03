@@ -5,6 +5,7 @@ import Body from "./components/Body.tsx";
 import Navigation from "./components/Navigation.tsx";
 import type {Stats, User} from "./utils/types";
 
+
 function App() {
   const [user, setUser] = useState<User>( {
     avatar: 'https://gravatar.com/avatar/000?d=monsterid',
@@ -20,10 +21,25 @@ function App() {
     setUser(prevState => ({...prevState, avatar: url || prevState.avatar}));
   }
 
+  const changeName = (name: string | null) => {
+      setUser(prevState => ({...prevState, name: name || prevState.name}))
+  }
+
+  const changeFollowers = (follValue: number)=> {
+      setStats(prevState => ({...prevState,
+      followers: Math.max(0,prevState.followers + follValue)}))
+  }
+
+    const changeFollowing = (follValue: number)=> {
+        setStats(prevState => ({
+            ...prevState,
+            following: Math.max(0, prevState.following + follValue)
+        }))
+    }
   return (
       <div className={'app'}>
         <ShmitterContext value={{
-          user, stats, changeAvatar
+          user, stats, changeAvatar, changeName, changeFollowers, changeFollowing
         }}>
           <Navigation/>
           <Body/>
@@ -32,4 +48,4 @@ function App() {
   )
 }
 
-export default App
+export default App;
